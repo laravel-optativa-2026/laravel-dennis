@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Models\Note;
+use App\Models\Employee;
 
 Route::view('/', 'landing.index')->name('home');
 Route::view('/services', 'landing.services')->name('services');
@@ -25,4 +26,17 @@ Route::get('/eliminar-nota', function () {
         return 'Nota eliminada con éxito';
     }
     return 'No hay notas para eliminar';
+});
+
+Route::get('/crear-empleado', function () {
+    Employee::create([
+        'emp_id' => 1,
+        'emp_firstname' => 'Juan',
+        'emp_lastname' => 'Pérez García',
+        'emp_birth_date' => '1990-05-15',
+        'emp_hire_date' => '2024-01-10',
+        'salary' => 1850.50,
+    ]);
+
+    return 'Empleado creado';
 });
