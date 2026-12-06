@@ -4,7 +4,7 @@
 |---|---|
 | **Fecha de inicio** | 30/11/2026 |
 | **Fecha de fin** | 06/12/2026 |
-| **Tiempo dedicado** | 2 horas |
+| **Tiempo dedicado** | 2/3 horas |
 | **Rama de Git** | `tema03` |
 
 ---
@@ -270,6 +270,159 @@ php artisan make:model NewNote -m
 
 ---
 
+### 2.10 Ejercicio: Migracion inicial de employees
+
+Creo la migracion de la tabla `employees` desde el contenedor de PHP.
+
+```bash
+php artisan make:migration create_employees_table
+```
+
+![Crear migracion de employees](img/tema03/Crear%20Migracion%201.png)
+
+En el `up()` pongo los campos que pide el ejercicio. El `emp_id` lo hago con `integer()->primary()` para que sea la clave primaria pero sin autoincremento, si usara `id()` seria autoincremental. No hace falta poner que no sean nulos porque por defecto ya lo son.
+
+```php
+//database/migrations/2026_12_06_190241_create_employees_table.php
+public function up(): void
+{
+    Schema::create('employees', function (Blueprint $table) {
+        $table->integer('emp_id')->primary();
+        $table->string('emp_firstname', 100);
+        $table->string('emp_lastname', 100);
+        $table->date('emp_birth_date');
+        $table->date('emp_hire_date');
+        $table->timestamps();
+    });
+}
+
+public function down(): void
+{
+    Schema::dropIfExists('employees');
+}
+```
+
+![Up de employees](img/tema03/Crear%20Migracion%202.png)
+
+Lanzo la migracion y compruebo en la extension que se ha creado la tabla con sus campos.
+
+```bash
+php artisan migrate
+```
+
+![Tabla employees creada](img/tema03/Creacin%20Migracion%203.png)
+
+---
+
+### 2.11 Ejercicio: Añadir el campo salary
+
+Para añadir el salario no toco la migracion anterior, creo una nueva que solo añade el campo `salary` despues de `emp_hire_date`. Aqui el `down()` lo tengo que escribir yo para que al hacer rollback se borre la columna.
+
+```bash
+php artisan make:migration add_salary_to_employees_table
+```
+
+![Crear segunda migracion](img/tema03/Crear%20segunda%20migracion%201.png)
+
+```php
+//database/migrations/2026_12_06_190721_add_salary_to_employees_table.php
+public function up(): void
+{
+    Schema::table('employees', function (Blueprint $table) {
+        $table->float('salary')->after('emp_hire_date');
+    });
+}
+
+public function down(): void
+{
+    Schema::table('employees', function (Blueprint $table) {
+        $table->dropColumn('salary');
+    });
+}
+```
+
+![Codigo de la segunda migracion](img/tema03/Crear%20segunda%20migracion%202.png)
+
+```bash
+php artisan migrate
+```
+
+Compruebo que `salary` aparece justo despues de `emp_hire_date`.
+
+![Campo salary añadido](img/tema03/Crear%20segunda%20migracion%203.png)
+
+---
+
+### 2.12 Ejercicio: Modelo Employee
+
+Creo el modelo `Employee` y lo configuro. Como la clave primaria no se llama `id` y no es autoincremental hay que decirselo con `$primaryKey`, `$incrementing` y `$keyType`. El `$incrementing` va como `public` porque asi lo tiene Laravel.
+
+```bash
+php artisan make:model Employee
+```
+
+![Crear el modelo Employee](img/tema03/Crear%20el%20modelo%20Employee%201.png)
+
+```php
+//app/Models/Employee.php
+class Employee extends Model
+{
+    protected $table = 'employees';
+    protected $primaryKey = 'emp_id';
+    public $incrementing = false;
+    protected $keyType = 'int';
+    protected $fillable = ['emp_id', 'emp_firstname', 'emp_lastname', 'emp_birth_date',
+    'emp_hire_date', 'salary'];
+}
+```
+
+![Codigo del modelo Employee](img/tema03/Crear%20el%20modelo%20Employee%202.png)
+
+---
+
+### 2.13 Ejercicio: Ruta de prueba
+
+Creo la ruta `/crear-empleado` en el web.php para meter un empleado de prueba. Uso `Employee::create()` que funciona gracias al `$fillable`. Hay que añadir arriba el `use App\Models\Employee;` porque si no da error al no encontrar la clase.
+El `emp_id` lo pongo yo a mano porque no es autoincremental, por eso si recargo la pagina da error de clave duplicada.
+
+```php
+//web.php
+use App\Models\Employee;
+
+Route::get('/crear-empleado', function () {
+    Employee::create([
+        'emp_id' => 1,
+        'emp_firstname' => 'Juan',
+        'emp_lastname' => 'Pérez García',
+        'emp_birth_date' => '1990-05-15',
+        'emp_hire_date' => '2024-01-10',
+        'salary' => 1850.50,
+    ]);
+
+    return 'Empleado creado';
+});
+```
+
+![Codigo de la ruta](img/tema03/Ruta%20de%20prueba%201.png)
+
+Entro en `http://localhost:8080/crear-empleado` y se crea el empleado.
+
+![Empleado creado](img/tema03/Ruta%20de%20prueba%202.png)
+
+---
+
+### 2.14 Ejercicio: Comprobacion final
+
+Compruebo que las dos migraciones de `employees` estan ejecutadas.
+
+```bash
+php artisan migrate:status
+```
+
+![Comprobacion final](img/tema03/Comprobación%20final.png)
+
+---
+
 ## 3. 📋 Resumen de comandos utilizados
 
 ## Docker
@@ -312,6 +465,9 @@ php artisan make:model NewNote -m
 | `php artisan make:migration update_notes_table` | Crear una migracion para modificar una tabla que ya existe |
 | `php artisan make:model Note` | Crear un modelo |
 | `php artisan make:model NewNote -m` | Crear un modelo junto con su migracion |
+| `php artisan make:migration create_employees_table` | Crear la migracion de la tabla `employees` del ejercicio |
+| `php artisan make:migration add_salary_to_employees_table` | Crear la migracion que añade `salary` a `employees` |
+| `php artisan make:model Employee` | Crear el modelo `Employee` del ejercicio |
 
 ---
 
@@ -351,12 +507,12 @@ comando o cambio que lo resolvió
 
 <!-- Captura(s) de la aplicación funcionando al terminar el tema. -->
 
-![Resultado final del tema](img/temaXX/99-resultado-final.png)
+![Comprobacion final](img/tema03/Comprobación%20final.png)
 
 ---
 
 ## 6. 💭 Conclusiones
 
-- **Qué he aprendido:** ...
-- **Qué me ha costado más:** ...
+- **Qué he aprendido:** A crear migraciones para bases de datos y como reflejar sus datos
+- **Qué me ha costado más:** Configurar la base de datos por no saber donde ir tocando
 - **Qué haría diferente / dudas pendientes:** ...
