@@ -16,3 +16,13 @@ Route::get('/crear-nota', function () {
 
     return 'Nota creada';
 });
+
+Route::get('/eliminar-nota', function () {
+    $note = Note::first(); // Suponiendo que es la primera nota creada
+    /** $note = Note::find(3); Si queremos acceder a un ID concreto */
+    if ($note) {
+        $note->delete();
+        return 'Nota eliminada con éxito';
+    }
+    return 'No hay notas para eliminar';
+});
