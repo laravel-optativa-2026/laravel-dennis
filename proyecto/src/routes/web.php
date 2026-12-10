@@ -3,8 +3,13 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Note;
 use App\Models\Employee;
+use App\Http\Controllers\UserController;
 
-Route::view('/', 'landing.index')->name('home');
+Route::get('/', [UserController::class, 'index'])->name('user.index');
+Route::get('/create', [UserController::class, 'create'])->name('user.create');
+Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
+
+Route::view('/home', 'landing.index')->name('home');
 Route::view('/services', 'landing.services')->name('services');
 Route::view('/contact', 'landing.contact')->name('contact');
 
