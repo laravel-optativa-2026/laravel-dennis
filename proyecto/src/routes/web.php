@@ -5,6 +5,7 @@ use App\Models\Note;
 use App\Models\Employee;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RecursoController;
+use App\Http\Controllers\EmployeeController;
 
 Route::get('/', [UserController::class, 'index'])->name('user.index');
 Route::get('/create', [UserController::class, 'create'])->name('user.create');
@@ -55,3 +56,9 @@ Route::get('/recursos/create/{id}', [
 Route::get('/usersWithResources', [
                 UserController::class, 'usersWithResources'
                 ])->name('users.withResources');
+                
+
+Route::get('/employees/by-id', [EmployeeController::class, 'byId'])->name('employees.byId');
+Route::get('/employees/by-lastname', [EmployeeController::class, 'byLastName'])->name('employees.byLastName');
+Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStartsWith'])->name('employees.starts');
+Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn'])->name('employees.born');
