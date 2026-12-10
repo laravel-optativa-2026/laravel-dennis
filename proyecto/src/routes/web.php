@@ -51,3 +51,7 @@ Route::get('/recursos', [RecursoController::class, 'index'])->name('recursos.ind
 Route::get('/recursos/create/{id}', [
         RecursoController::class, 'createForUser'
         ])->name('recursos.createForUser');
+
+Route::get('/usersWithResources', [
+                UserController::class, 'usersWithResources'
+                ])->name('users.withResources');

@@ -57,4 +57,13 @@ class UserController extends Controller
 
         return view('users.index', compact('usuarios'));
     }
+
+    public function usersWithResources()
+    {
+        $usuarios = User::with('recursos')
+                        ->has('recursos')
+                        ->get();
+    
+        return view('users.withResources', compact('usuarios'));
+    }
 }

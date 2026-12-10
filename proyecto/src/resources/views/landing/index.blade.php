@@ -1,11 +1,12 @@
-<h1>Listado de Recursos</h1>
+@extends('landing.layouts.landing')
+@section('title', 'Home')
 
-<ul>
-@foreach ($recursos as $recurso)
-    <li>
-        <strong>{{ $recurso->titulo }}</strong><br>
-        Usuario: {{ $recurso->user->name }}<br>
-        Descripción: {{ $recurso->descripcion }}
-    </li>
-@endforeach
-</ul>
+@section('header')
+    <h1>Viajes Dennis</h1>
+@endsection
+
+@section('content')
+    <div class="cover">
+        <img src="{{ asset('assets/images/portada.png') }}" alt="Portada">
+    </div>
+@endsection
