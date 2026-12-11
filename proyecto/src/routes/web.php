@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RecursoController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\StudentController;
 
 Route::get('/', [UserController::class, 'index'])->name('user.index');
 Route::get('/create', [UserController::class, 'create'])->name('user.create');
@@ -62,3 +63,9 @@ Route::get('/employees/by-id', [EmployeeController::class, 'byId'])->name('emplo
 Route::get('/employees/by-lastname', [EmployeeController::class, 'byLastName'])->name('employees.byLastName');
 Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStartsWith'])->name('employees.starts');
 Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn'])->name('employees.born');
+
+//Para EXAMEN
+Route::get('/students/by-id', [StudentController::class, 'byId'])->name('students.by-id');
+Route::get('/students/by-lastname', [StudentController::class, 'byLastName'])->name('students.by-lastname');
+Route::get('/students/filter-letter', [StudentController::class, 'lastNameStartsWith'])->name('students.filter-letter');
+Route::get('/students/filter-lastnames', [StudentController::class, 'inLastNames'])->name('students.filter-lastnames');
