@@ -90,5 +90,11 @@ Route::get('/saludo/{nombre?}', function ($nombre = 'Invitado') {
     return "Hola, $nombre";
 });
 
-// Circuito MVC rápido: ruta -> controlador -> vista
-Route::get('/note/{id}', [NoteController::class, 'show'])->name('note.show');
+// Tema 06 - CRUD de notas
+Route::get('/notes', [NoteController::class, 'index'])->name('note.index');
+Route::get('/note/create', [NoteController::class, 'create'])->name('note.create');
+Route::post('/note/store', [NoteController::class, 'store'])->name('note.store');
+Route::get('/note/edit/{note}', [NoteController::class, 'edit'])->name('note.edit');
+Route::put('/note/update/{note}', [NoteController::class, 'update'])->name('note.update');
+Route::get('/note/show/{note}', [NoteController::class, 'show'])->name('note.show');
+Route::delete('/note/destroy/{note}', [NoteController::class, 'destroy'])->name('note.destroy');
