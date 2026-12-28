@@ -93,6 +93,102 @@ class Product extends Model
 
 ---
 
+### 2.3 Ejercicio: Crear el controlador resource
+
+Creo el controlador con `--resource`, que hace que Laravel ya te cree los 7 metodos del CRUD vacios (`index`, `create`, `store`, `show`, `edit`, `update` y `destroy`), asi solo tengo que rellenarlos.
+
+```bash
+docker compose exec php php artisan make:controller ProductController --resource
+```
+
+![Crear el controlador resource](img/tema05/Controlador%20resource%201.png)
+
+Despues relleno cada metodo. Dejo los comentarios que pone Laravel encima de cada uno porque asi se sabe que hace cada metodo.
+- `index`: saca todos los productos con `Product::all()` y se los pasa a la vista con `compact()`.
+- `create`: solo devuelve la vista con el formulario.
+- `store`: guarda el producto con `Product::create()`, que funciona gracias al `$fillable` del modelo, y vuelve al listado.
+- `show` y `edit`: devuelven la vista del producto. En vez de recibir el `$id` como lo crea Laravel, recibo directamente el `Product $product` y Laravel ya busca el producto solo, como en la parte guiada con las notas.
+- `update`: actualiza el producto con lo que llega del formulario y vuelve al listado.
+- `destroy`: borra el producto y vuelve al listado.
+
+Tambien pongo lo que devuelve cada metodo, `View` o `RedirectResponse`, por eso hay que añadir sus `use` arriba junto con el del modelo.
+
+```php
+//app/Http/Controllers/ProductController.php
+use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class ProductController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(): View
+    {
+        $products = Product::all();
+        return view('products.index', compact('products'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create(): View
+    {
+        return view('products.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        Product::create($request->all());
+        return redirect()->route('product.index');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Product $product): View
+    {
+        return view('products.show', compact('product'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Product $product): View
+    {
+        return view('products.edit', compact('product'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Product $product): RedirectResponse
+    {
+        $product->update($request->all());
+        return redirect()->route('product.index');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Product $product): RedirectResponse
+    {
+        $product->delete();
+        return redirect()->route('product.index');
+    }
+}
+```
+
+![Controlador parte 1](img/tema05/Controlador%20resource%202.png)
+![Controlador parte 2](img/tema05/Controlador%20resource%203.png)
+
+---
+
 ## 3. 📋 Resumen de comandos utilizados
 
 ## Docker
@@ -108,6 +204,7 @@ class Product extends Model
 |---------|----------------|
 | `php artisan make:model Product -m` | Crear el modelo `Product` junto con su migracion |
 | `php artisan migrate` | Ejecutar las migraciones pendientes, en este caso la de `products` |
+| `php artisan make:controller ProductController --resource` | Crear el controlador con los 7 metodos del CRUD ya hechos |
 
 ---
 
