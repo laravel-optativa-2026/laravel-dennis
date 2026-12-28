@@ -7,6 +7,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\RecursoController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\NoteController;
 
 Route::get('/', [UserController::class, 'index'])->name('user.index');
 Route::get('/create', [UserController::class, 'create'])->name('user.create');
@@ -69,3 +70,25 @@ Route::get('/students/by-id', [StudentController::class, 'byId'])->name('student
 Route::get('/students/by-lastname', [StudentController::class, 'byLastName'])->name('students.by-lastname');
 Route::get('/students/filter-letter', [StudentController::class, 'lastNameStartsWith'])->name('students.filter-letter');
 Route::get('/students/filter-lastnames', [StudentController::class, 'inLastNames'])->name('students.filter-lastnames');
+
+// Tema 06 - Rutas dinámicas
+// Importante: las rutas fijas van antes que las dinámicas
+Route::get('/nota/nueva', function () {
+    return 'Formulario para crear una nueva nota';
+});
+
+Route::get('/nota/{id}', function ($id) {
+    return "Mostrando la nota con ID: $id";
+});
+
+Route::get('/usuario/{id}/nota/{nota_id}', function ($id, $nota_id) {
+    return "Usuario: $id, Nota: $nota_id";
+});
+
+// Parámetro opcional con valor por defecto
+Route::get('/saludo/{nombre?}', function ($nombre = 'Invitado') {
+    return "Hola, $nombre";
+});
+
+// Circuito MVC rápido: ruta -> controlador -> vista
+Route::get('/note/{id}', [NoteController::class, 'show'])->name('note.show');
