@@ -214,6 +214,201 @@ docker compose exec php php artisan route:list --path=product
 
 ---
 
+### 2.5 Ejercicio: Crear las vistas
+
+Creo la carpeta `resources/views/products` con las 4 vistas que pide el ejercicio. Las hago igual que las de las notas en la parte guiada, con un layout y el `@extends` y `@section` en cada vista.
+
+Primero creo un layout para los productos con el menu para ir al listado o crear uno nuevo. No uso el `app.blade.php` de las notas porque su menu lleva a las notas.
+
+```html
+//resources/views/layouts/products.blade.php
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Productos')</title>
+</head>
+<body>
+    <header>
+        <h1>Gestor de Productos</h1>
+        <nav>
+            <a href="{{ route('product.index') }}">Listado de productos</a> |
+            <a href="{{ route('product.create') }}">Nuevo producto</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        @yield('content')
+    </main>
+</body>
+</html>
+```
+
+![Layout de productos](img/tema05/Crear%20vistas%201.png)
+
+En el `index` pongo una tabla como pide el ejercicio, con los enlaces para ver y editar y un formulario para eliminar. El eliminar tiene que ser un formulario con `@csrf` y `@method('DELETE')` porque un enlace solo hace GET y la ruta de `destroy` es DELETE. Uso `@forelse` para que si no hay productos salga un mensaje en vez de la tabla vacia.
+
+```html
+//resources/views/products/index.blade.php
+@extends('layouts.products')
+
+@section('title', 'Listado de productos')
+
+@section('content')
+    <h2>Listado de productos</h2>
+
+    <a href="{{ route('product.create') }}">Crear producto</a>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($products as $product)
+                <tr>
+                    <td>{{ $product->id }}</td>
+                    <td>{{ $product->name }}</td>
+                    <td>{{ $product->price }} €</td>
+                    <td>{{ $product->stock }}</td>
+                    <td>
+                        <a href="{{ route('product.show', $product) }}">Ver</a> |
+                        <a href="{{ route('product.edit', $product) }}">Editar</a>
+                        <form action="{{ route('product.destroy', $product) }}" method="POST" style="display:inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="5">No hay productos registrados.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+@endsection
+```
+
+![Vista index parte 1](img/tema05/Crear%20vistas%202.png)
+![Vista index parte 2](img/tema05/Crear%20vistas%203.png)
+
+En el `create` hago el formulario con los 4 campos, que va a la ruta `product.store` por POST. Hay que poner el `@csrf` porque si no da el error 419. En el precio pongo `step="0.01"` porque si no el navegador no deja meter decimales.
+
+```html
+//resources/views/products/create.blade.php
+@extends('layouts.products')
+
+@section('title', 'Nuevo producto')
+
+@section('content')
+    <h2>Crear un nuevo producto</h2>
+
+    <form action="{{ route('product.store') }}" method="POST">
+        @csrf
+
+        <div>
+            <label for="name">Nombre:</label>
+            <input type="text" name="name" id="name" required>
+        </div>
+
+        <div>
+            <label for="description">Descripción:</label>
+            <textarea name="description" id="description" required></textarea>
+        </div>
+
+        <div>
+            <label for="price">Precio:</label>
+            <input type="number" name="price" id="price" step="0.01" required>
+        </div>
+
+        <div>
+            <label for="stock">Stock:</label>
+            <input type="number" name="stock" id="stock" required>
+        </div>
+
+        <button type="submit">Guardar</button>
+        <a href="{{ route('product.index') }}">Cancelar</a>
+    </form>
+@endsection
+```
+
+![Vista create](img/tema05/Crear%20vistas%204.png)
+
+El `edit` es igual que el `create` pero con los campos ya rellenos con los datos del producto y con `@method('PUT')`, porque los formularios solo pueden hacer GET o POST y la ruta de `update` es PUT.
+
+```html
+//resources/views/products/edit.blade.php
+@extends('layouts.products')
+
+@section('title', 'Editar producto')
+
+@section('content')
+    <h2>Editar producto</h2>
+
+    <form action="{{ route('product.update', $product) }}" method="POST">
+        @csrf
+        @method('PUT')
+
+        <div>
+            <label for="name">Nombre:</label>
+            <input type="text" name="name" id="name" value="{{ $product->name }}" required>
+        </div>
+
+        <div>
+            <label for="description">Descripción:</label>
+            <textarea name="description" id="description" required>{{ $product->description }}</textarea>
+        </div>
+
+        <div>
+            <label for="price">Precio:</label>
+            <input type="number" name="price" id="price" step="0.01" value="{{ $product->price }}" required>
+        </div>
+
+        <div>
+            <label for="stock">Stock:</label>
+            <input type="number" name="stock" id="stock" value="{{ $product->stock }}" required>
+        </div>
+
+        <button type="submit">Actualizar</button>
+        <a href="{{ route('product.index') }}">Cancelar</a>
+    </form>
+@endsection
+```
+
+![Vista edit](img/tema05/Crear%20vistas%205.png)
+
+Y el `show` solo enseña los datos del producto y un enlace para volver al listado.
+
+```html
+//resources/views/products/show.blade.php
+@extends('layouts.products')
+
+@section('title', $product->name)
+
+@section('content')
+    <h2>{{ $product->name }}</h2>
+
+    <p><strong>Descripción:</strong> {{ $product->description }}</p>
+    <p><strong>Precio:</strong> {{ $product->price }} €</p>
+    <p><strong>Stock:</strong> {{ $product->stock }} unidades</p>
+
+    <a href="{{ route('product.index') }}">Volver</a>
+@endsection
+```
+
+![Vista show](img/tema05/Crear%20vistas%206.png)
+
+---
+
 ## 3. 📋 Resumen de comandos utilizados
 
 ## Docker
