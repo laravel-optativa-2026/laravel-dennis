@@ -5,7 +5,7 @@
 |---|---|
 | **Fecha de inicio** | 21/12/2026 |
 | **Fecha de fin** | 27/12/2026 |
-| **Tiempo dedicado** | X horas |
+| **Tiempo dedicado** | 7 horas |
 | **Rama de Git** | `tema05` |
 
 ---
@@ -14,6 +14,9 @@
 
 <!-- Explica con TUS palabras qué había que conseguir en este tema (2-4 líneas).
      No copies el enunciado. -->
+
+Aprender a hacer un CRUD en Laravel para crear, ver, editar y borrar registros desde el navegador.
+En el ejercicio lo hago con productos usando un controlador resource y `Route::resource`.
 
 ---
 
@@ -512,22 +515,19 @@ Despues de volver a abrir VS Code ya salen `[info]` en vez de los errores. Eso s
 
 **Fuente:** [README de Laravel Extra Intellisense, apartado "Sample config to use docker"](https://marketplace.visualstudio.com/items?itemName=amiralizadeh9480.laravel-extra-intellisense)
 
-### Problema 2: [Descripción corta]
-
-...
-
 ---
 
 ## 5. ✅ Resultado final
 
 <!-- Captura(s) de la aplicación funcionando al terminar el tema. -->
 
-![Resultado final del tema](img/temaXX/99-resultado-final.png)
+![Listado de productos](img/tema05/Probar%20CRUD%207.png)
+![Detalle del producto](img/tema05/Probar%20CRUD%208.png)
 
 ---
 
 ## 6. 💭 Conclusiones
 
-- **Qué he aprendido:** ...
-- **Qué me ha costado más:** ...
-- **Qué haría diferente / dudas pendientes:** ...
+- **Qué he aprendido:** A hacer un CRUD entero, a crear el controlador con `--resource` y las rutas con `Route::resource`, y a usar `@method('PUT')` y `@method('DELETE')` en los formularios porque solo pueden hacer GET o POST
+- **Qué me ha costado más:** Las vistas, porque son muchas y hay que tener cuidado con los nombres de las rutas y los campos, y el error de PHP en VS Code por no tener PHP instalado fuera de Docker
+- **Qué haría diferente / dudas pendientes:** Nada
