@@ -44,6 +44,55 @@ docker compose exec php php artisan make:model Product -m
 
 ---
 
+### 2.2 Ejercicio: Crear la tabla y el modelo
+
+Modifico el `up()` de la migracion que se ha creado para poner los campos que pide el ejercicio. El `id` lo pongo con `bigIncrements` que es lo que pide la tabla, aunque hace lo mismo que `id()`. Para el precio uso `decimal(8, 2)` para que guarde 2 decimales. No pongo que no sean nulos porque por defecto ya lo son, y el `created_at` y `updated_at` los crea solo el `timestamps()`.
+
+```php
+//database/migrations/2026_12_28_165122_create_products_table.php
+public function up(): void
+{
+    Schema::create('products', function (Blueprint $table) {
+        $table->bigIncrements('id');
+        $table->string('name', 255);
+        $table->text('description');
+        $table->decimal('price', 8, 2);
+        $table->integer('stock');
+        $table->timestamps();
+    });
+}
+
+public function down(): void
+{
+    Schema::dropIfExists('products');
+}
+```
+
+![Migracion de products](img/tema05/Crear%20la%20tabla%201.png)
+
+Lanzo la migracion y despues compruebo desde MySQL que la tabla `products` se ha creado con todos sus campos.
+
+```bash
+docker compose exec php php artisan migrate
+docker compose exec mysql mysql -u alumno -palumno laravel -e "DESCRIBE products;"
+```
+
+![Migracion y tabla products](img/tema05/Crear%20la%20tabla%202.png)
+
+Por ultimo en el modelo `Product` pongo el `$fillable` con los campos que se pueden rellenar de golpe, para poder usar `Product::create()` mas adelante en el controlador.
+
+```php
+//app/Models/Product.php
+class Product extends Model
+{
+    protected $fillable = ['name', 'description', 'price', 'stock'];
+}
+```
+
+![Modelo Product](img/tema05/Crear%20la%20tabla%203.png)
+
+---
+
 ## 3. 📋 Resumen de comandos utilizados
 
 ## Docker
@@ -51,12 +100,14 @@ docker compose exec php php artisan make:model Product -m
 | Comando | Para qué sirve |
 |---------|----------------|
 | `docker compose up -d` | Levantar los contenedores en segundo plano |
+| `docker compose exec mysql mysql -u alumno -palumno laravel -e "DESCRIBE products;"` | Ver los campos de la tabla `products` desde MySQL |
 
 ## Laravel (artisan)
 
 | Comando | Para qué sirve |
 |---------|----------------|
 | `php artisan make:model Product -m` | Crear el modelo `Product` junto con su migracion |
+| `php artisan migrate` | Ejecutar las migraciones pendientes, en este caso la de `products` |
 
 ---
 
