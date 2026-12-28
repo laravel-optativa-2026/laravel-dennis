@@ -409,6 +409,42 @@ Y el `show` solo enseña los datos del producto y un enlace para volver al lista
 
 ---
 
+### 2.6 Ejercicio: Probar el CRUD completo
+
+Pruebo todo desde el navegador entrando en `http://localhost:8080/product`. Al principio no hay productos, asi que sale el mensaje del `@empty`.
+
+![Listado vacio](img/tema05/Probar%20CRUD%201.png)
+
+**Crear:** le doy a "Crear producto" y sale el formulario vacio. Lo relleno y le doy a Guardar.
+
+![Formulario de crear](img/tema05/Probar%20CRUD%202.png)
+![Formulario relleno](img/tema05/Probar%20CRUD%203.png)
+
+Me lleva otra vez al listado y ya sale el producto. Creo otro mas para que haya dos en la tabla.
+
+![Listado con los productos](img/tema05/Probar%20CRUD%204.png)
+
+**Editar:** le doy a "Editar" en el teclado y sale el formulario con sus datos ya puestos. Le cambio el precio a 49.99 y el stock a 10 y le doy a Actualizar.
+
+![Formulario de editar](img/tema05/Probar%20CRUD%205.png)
+![Formulario con los cambios](img/tema05/Probar%20CRUD%206.png)
+
+En el listado se ve que el teclado ya tiene el precio y el stock nuevos.
+
+![Listado despues de editar](img/tema05/Probar%20CRUD%207.png)
+
+**Ver:** le doy a "Ver" y sale el detalle del producto con todos sus datos, tambien la descripcion que no sale en la tabla.
+
+![Detalle del producto](img/tema05/Probar%20CRUD%208.png)
+
+**Eliminar:** vuelvo al listado y le doy a "Eliminar" en el raton. Se borra y en el listado ya solo queda el teclado.
+
+![Listado despues de eliminar](img/tema05/Probar%20CRUD%209.png)
+
+Todo funciona sin errores. Como en la parte guiada, el eliminar no pide confirmacion, en un proyecto real habria que ponerla para no borrar algo sin querer.
+
+---
+
 ## 3. 📋 Resumen de comandos utilizados
 
 ## Docker
