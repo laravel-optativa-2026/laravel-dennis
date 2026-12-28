@@ -24,39 +24,39 @@
      - El comando o el código, en un bloque de código (nunca como captura).
      - Una captura solo si aporta algo visual (navegador, resultado, estructura...). -->
 
-### 2.1 [Nombre del paso]
+### 2.1 Ejercicio: Preparar el entorno
 
-Explicación de lo que hago y para qué sirve.
+Para el ejercicio uso el mismo proyecto de los temas anteriores, asi no tengo que crear uno nuevo. Primero levanto los contenedores desde la carpeta `proyecto`.
 
 ```bash
-php artisan make:model Producto -m
+docker compose up -d
 ```
 
-Fragmento de código relevante (indica el archivo):
+![Levantar los contenedores](img/tema05/Preparar%20entorno%201.png)
 
-```php
-// proyecto/app/Models/Producto.php
-class Producto extends Model
-{
-    protected $fillable = ['nombre', 'precio'];
-}
+Despues creo el modelo `Product` y su migracion a la vez con el `-m`, como en el tema 3. Laravel ya le pone a la tabla el nombre en plural, `products`.
+
+```bash
+docker compose exec php php artisan make:model Product -m
 ```
 
-![Descripción de la captura](img/temaXX/01-descripcion.png)
-
-### 2.2 [Nombre del paso]
-
-...
+![Crear el modelo y la migracion](img/tema05/Preparar%20entorno%202.png)
 
 ---
 
 ## 3. 📋 Resumen de comandos utilizados
 
+## Docker
+
 | Comando | Para qué sirve |
 |---------|----------------|
-| `php artisan ...` | ... |
-| `composer ...` | ... |
-| `git ...` | ... |
+| `docker compose up -d` | Levantar los contenedores en segundo plano |
+
+## Laravel (artisan)
+
+| Comando | Para qué sirve |
+|---------|----------------|
+| `php artisan make:model Product -m` | Crear el modelo `Product` junto con su migracion |
 
 ---
 
