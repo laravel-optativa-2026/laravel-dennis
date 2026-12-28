@@ -189,6 +189,31 @@ class ProductController extends Controller
 
 ---
 
+### 2.4 Ejercicio: Definir las rutas
+
+En vez de poner las 7 rutas una a una como hice con las notas, con `Route::resource` se crean todas de golpe y ya conectadas con los metodos del controlador. Hay que añadir arriba el `use` del `ProductController` porque si no da error al no encontrar la clase.
+
+```php
+//routes/web.php
+use App\Http\Controllers\ProductController;
+
+// Tema 06 - Ejercicio CRUD de productos
+Route::resource('product', ProductController::class);
+```
+
+![use del ProductController](img/tema05/Definir%20rutas%201.png)
+![Route resource](img/tema05/Definir%20rutas%202.png)
+
+Compruebo que se han creado las rutas con `route:list` y el `--path=product` para que solo salgan las de productos. Salen las 7 con su nombre (`product.index`, `product.create`, `product.store`...) y el metodo del controlador al que van, por eso en el controlador puedo usar `route('product.index')` sin haberle puesto yo el nombre.
+
+```bash
+docker compose exec php php artisan route:list --path=product
+```
+
+![Rutas de product](img/tema05/Definir%20rutas%203.png)
+
+---
+
 ## 3. 📋 Resumen de comandos utilizados
 
 ## Docker
@@ -205,6 +230,7 @@ class ProductController extends Controller
 | `php artisan make:model Product -m` | Crear el modelo `Product` junto con su migracion |
 | `php artisan migrate` | Ejecutar las migraciones pendientes, en este caso la de `products` |
 | `php artisan make:controller ProductController --resource` | Crear el controlador con los 7 metodos del CRUD ya hechos |
+| `php artisan route:list --path=product` | Ver solo las rutas que empiezan por `product` |
 
 ---
 
@@ -214,25 +240,46 @@ class ProductController extends Controller
      Copia el error como texto, no como captura.
      Si no has tenido ningún problema, documenta al menos algo que hayas tenido que investigar. -->
 
-### Problema 1: [Descripción corta]
+### Problema 1: Error de PHP en VS Code
 
-**Qué estaba haciendo:** ...
+**Qué estaba haciendo:** Rellenar el `ProductController` en VS Code. No afecta al resultado porque la aplicacion funciona bien, pero salia todo el rato el panel Output con errores y un aviso abajo a la derecha.
 
 **Error:**
 
 ```
-Pega aquí el mensaje de error completo
+[error] Laravel Extra Intellisense Error:
+"php" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
 ```
 
-**Causa:** por qué ocurría (lo que has entendido, no solo lo que has hecho).
+```
+Cannot validate since a PHP installation could not be found.
+Use the setting 'php.validate.executablePath' to configure the PHP executable.
+```
+
+![Error de PHP en VS Code](img/tema05/Problema%20php%201.jpg)
+
+**Causa:** En Windows no tengo PHP instalado, solo esta dentro del contenedor de Docker. La extension Laravel Extra Intellisense (la del autocompletado de rutas y vistas) y la validacion de PHP que trae VS Code intentan ejecutar `php` en el ordenador y no lo encuentran.
 
 **Solución:**
 
-```bash
-comando o cambio que lo resolvió
+Creo el archivo `.vscode/settings.json` en la carpeta `laravel-dennis` para decirle a la extension que ejecute PHP dentro del contenedor `proyecto-php-1`, y quito la validacion de VS Code porque ya revisa los errores Intelephense. El `.vscode` no se sube a git porque esta en el `.gitignore`.
+
+```json
+//.vscode/settings.json
+{
+    "LaravelExtraIntellisense.basePath": "proyecto/src",
+    "LaravelExtraIntellisense.basePathForCode": "/var/www/html",
+    "LaravelExtraIntellisense.phpCommand": "docker exec -w /var/www/html proyecto-php-1 php -r \"{code}\"",
+    "php.validate.enable": false
+}
 ```
 
-**Fuente:** [enlace a la documentación, foro, vídeo...](https://)
+Despues de volver a abrir VS Code ya salen `[info]` en vez de los errores. Eso si, para que funcione Docker tiene que estar arrancado.
+
+![Error de PHP solucionado](img/tema05/Problema%20php%202.png)
+
+**Fuente:** [README de Laravel Extra Intellisense, apartado "Sample config to use docker"](https://marketplace.visualstudio.com/items?itemName=amiralizadeh9480.laravel-extra-intellisense)
 
 ### Problema 2: [Descripción corta]
 

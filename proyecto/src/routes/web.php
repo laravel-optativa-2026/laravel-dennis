@@ -8,6 +8,7 @@ use App\Http\Controllers\RecursoController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\NoteController;
+use App\Http\Controllers\ProductController;
 
 Route::get('/', [UserController::class, 'index'])->name('user.index');
 Route::get('/create', [UserController::class, 'create'])->name('user.create');
@@ -98,3 +99,6 @@ Route::get('/note/edit/{note}', [NoteController::class, 'edit'])->name('note.edi
 Route::put('/note/update/{note}', [NoteController::class, 'update'])->name('note.update');
 Route::get('/note/show/{note}', [NoteController::class, 'show'])->name('note.show');
 Route::delete('/note/destroy/{note}', [NoteController::class, 'destroy'])->name('note.destroy');
+
+// Tema 06 - Ejercicio CRUD de productos
+Route::resource('product', ProductController::class);
