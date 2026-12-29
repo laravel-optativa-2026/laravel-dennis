@@ -1,5 +1,5 @@
 @if (session('success'))
-    <div class="alert alert-success"
+    <div class="flash alert alert-success"
         style="padding: 10px; margin-bottom: 20px;
                background-color: #d4edda;
                color: #155724;
@@ -10,7 +10,7 @@
 @endif
 
 @if (session('danger'))
-    <div class="alert alert-danger"
+    <div class="flash alert alert-danger"
         style="padding: 10px; margin-bottom: 20px;
                background-color: #f8d7da;
                color: #721c24;

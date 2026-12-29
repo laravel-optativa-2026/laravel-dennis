@@ -261,7 +261,57 @@ Compruebo que funciona enviando el formulario de crear con todos los datos mal. 
 
 ---
 
-### 2.4 [Nombre del paso]
+### 2.4 Ejercicio: Crear el partial para los mensajes
+
+El partial `messages.blade.php` ya lo tenia creado de la parte guiada para las notas, asi que uso el mismo para los productos y no repito codigo. Solo le añado la clase `flash` que pide el ejercicio.
+
+Mira si en la sesion hay un mensaje `success` o `danger`, que son los que mando desde el controlador con `with()`, y lo muestra en verde o en rojo.
+
+```html
+//resources/views/_partials/messages.blade.php
+@if (session('success'))
+    <div class="flash alert alert-success"
+        style="padding: 10px; margin-bottom: 20px;
+               background-color: #d4edda;
+               color: #155724;
+               border-color: #c3e6cb;
+               border-radius: 5px;">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if (session('danger'))
+    <div class="flash alert alert-danger"
+        style="padding: 10px; margin-bottom: 20px;
+               background-color: #f8d7da;
+               color: #721c24;
+               border-color: #f5c6cb;
+               border-radius: 5px;">
+        {{ session('danger') }}
+    </div>
+@endif
+```
+
+![Partial de los mensajes](img/tema06/Partial%20mensajes%201.png)
+
+Despues lo añado con `@include` en el layout de los productos, encima del `@yield('content')`. Al estar en el layout sale en todas las vistas de productos sin tener que ponerlo en cada una.
+
+```html
+//resources/views/layouts/products.blade.php
+<main>
+    @include('_partials.messages')
+
+    @yield('content')
+</main>
+```
+
+![Include en el layout](img/tema06/Partial%20mensajes%202.png)
+
+El mensaje solo sale una vez, si recargo la pagina desaparece porque es un mensaje flash.
+
+---
+
+### 2.5 [Nombre del paso]
 
 ...
 
