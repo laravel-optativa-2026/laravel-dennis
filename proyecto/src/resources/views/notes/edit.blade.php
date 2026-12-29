@@ -12,21 +12,33 @@
         <div>
             <label for="title">Título:</label>
             <input type="text" name="title" id="title" value="{{ $note->title }}" required>
+            @error('title')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
         </div>
 
         <div>
             <label for="description">Descripción:</label>
             <textarea name="description" id="description" required>{{ $note->description }}</textarea>
+            @error('description')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
         </div>
 
         <div>
             <label for="deadline">Fecha límite:</label>
-            <input type="date" name="deadline" id="deadline" value="{{ $note->deadline?->format('Y-m-d') }}">
+            <input type="date" name="deadline" id="deadline" value="{{ $note->deadline?->format('Y-m-d') }}" required>
+            @error('deadline')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
         </div>
 
         <div>
             <label for="done">Completada:</label>
             <input type="checkbox" name="done" id="done" value="1" {{ $note->done ? 'checked' : '' }}>
+            @error('done')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
         </div>
 
         <button type="submit">Actualizar</button>
