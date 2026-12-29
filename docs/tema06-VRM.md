@@ -4,7 +4,7 @@
 |---|---|
 | **Fecha de inicio** | 28/12/2026 |
 | **Fecha de fin** | 03/01/2027 |
-| **Tiempo dedicado** | X horas |
+| **Tiempo dedicado** | 3 horas |
 | **Rama de Git** | `tema06` |
 
 ---
