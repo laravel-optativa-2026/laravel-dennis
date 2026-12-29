@@ -14,6 +14,9 @@
 <!-- Explica con TUS palabras qué había que conseguir en este tema (2-4 líneas).
      No copies el enunciado. -->
 
+Aprender a validar los datos de los formularios antes de guardarlos y a mostrar los errores y los mensajes al usuario.
+En el ejercicio lo aplico al CRUD de productos del tema anterior con un `FormRequest`.
+
 ---
 
 ## 2. 🛠️ Desarrollo paso a paso
@@ -325,9 +328,25 @@ Salen las 7 rutas: `index`, `create`, `store`, `edit`, `update`, `show` y `destr
 
 ---
 
-### 2.6 [Nombre del paso]
+### 2.6 Ejercicio: Probar las validaciones y los mensajes
 
-...
+Por ultimo pruebo todo desde el navegador en `http://localhost:8080/product`.
+
+**Errores:** intento crear un producto con un nombre de 2 letras y una descripcion muy corta. No se guarda y salen los errores arriba y debajo de cada campo. El precio y el stock estan bien, por eso no les sale ningun error. Si dejo un campo vacio ni siquiera se envia, porque el `required` del navegador avisa antes.
+
+![Errores de validacion](img/tema06/Probar%20validaciones%201.png)
+
+**Crear:** corrijo el nombre y la descripcion y le doy a Guardar. Me lleva al listado con el mensaje "Producto creado correctamente."
+
+![Producto creado](img/tema06/Probar%20validaciones%202.png)
+
+**Editar:** le cambio el precio a 19.99 y el stock a 25 al raton y sale "Producto actualizado correctamente."
+
+![Producto actualizado](img/tema06/Probar%20validaciones%203.png)
+
+**Eliminar:** borro el raton y sale "Producto eliminado correctamente." en rojo. En el listado ya solo queda el teclado.
+
+![Producto eliminado](img/tema06/Probar%20validaciones%204.png)
 
 ---
 
@@ -348,29 +367,34 @@ Salen las 7 rutas: `index`, `create`, `store`, `edit`, `update`, `show` y `destr
      Copia el error como texto, no como captura.
      Si no has tenido ningún problema, documenta al menos algo que hayas tenido que investigar. -->
 
-### Problema 1: [Descripción corta]
+### Problema 1: El checkbox `done` de las notas siempre se guarda como completado
 
-**Qué estaba haciendo:** ...
+**Qué estaba haciendo:** En la parte guiada, usar el `NoteRequest` con el `prepareForValidation()` para guardar las notas.
 
-**Error:**
+**Error:** No sale ningun mensaje de error, pero con esta linea en el `store()` la nota se guarda como completada aunque no marque el checkbox.
 
+```php
+//app/Http/Controllers/NoteController.php
+$data['done'] = $request->has('done') ? 1 : 0;
 ```
-Pega aquí el mensaje de error completo
-```
 
-**Causa:** por qué ocurría (lo que has entendido, no solo lo que has hecho).
+**Causa:** El `has('done')` mira si el campo existe, no el valor que tiene. Antes funcionaba porque un checkbox sin marcar no se envia, pero ahora el `prepareForValidation()` siempre añade el campo `done` con `true` o `false`, asi que siempre existe y siempre guarda un 1.
 
 **Solución:**
 
-```bash
-comando o cambio que lo resolvió
+Quito esa linea, porque el `done` ya llega bien desde el `NoteRequest`, y guardo los datos directamente.
+
+```php
+//app/Http/Controllers/NoteController.php
+public function store(NoteRequest $request): RedirectResponse
+{
+    Note::create($request->all());
+
+    return redirect()->route('note.index')->with('success', 'Nota guardada correctamente.');
+}
 ```
 
-**Fuente:** [enlace a la documentación, foro, vídeo...](https://)
-
-### Problema 2: [Descripción corta]
-
-...
+**Fuente:** [Unidad 7.1 del curso, apartado "campo done"](https://jbeteta-ies.github.io/2025_Laravel_32/content/T07/unidad07_01/)
 
 ---
 
@@ -378,12 +402,13 @@ comando o cambio que lo resolvió
 
 <!-- Captura(s) de la aplicación funcionando al terminar el tema. -->
 
-![Resultado final del tema](img/temaXX/99-resultado-final.png)
+![Errores de validacion](img/tema06/Probar%20validaciones%201.png)
+![Producto creado](img/tema06/Probar%20validaciones%202.png)
 
 ---
 
 ## 6. 💭 Conclusiones
 
-- **Qué he aprendido:** ...
-- **Qué me ha costado más:** ...
-- **Qué haría diferente / dudas pendientes:** ...
+- **Qué he aprendido:** A crear un `FormRequest` con las reglas de validacion, a mostrar los errores con `@error` y a mandar mensajes flash con `with()`
+- **Qué me ha costado más:** Los formularios, porque hay que poner el `old()` y el `@error` en cada campo, y entender el checkbox `done` de las notas en la parte guiada
+- **Qué haría diferente / dudas pendientes:** Nada
