@@ -109,7 +109,159 @@ De momento los errores y los mensajes no se ven en la pagina, porque falta poner
 
 ---
 
-### 2.3 [Nombre del paso]
+### 2.3 Ejercicio: Mostrar errores en los formularios
+
+En las vistas `create` y `edit` pongo los errores de dos formas, como pide el ejercicio:
+- Al inicio, una lista con todos los errores dentro de un `div` con la clase `alert alert-danger`. Va dentro de un `@if ($errors->any())`, asi si no hay errores no sale nada. Le pongo los mismos colores que use en la parte guiada para los mensajes.
+- Debajo de cada campo, su error con `@error` en una etiqueta `<small>` en rojo.
+
+Tambien uso `old()` en todos los campos para que no se borre lo que habia escrito el usuario cuando falla la validacion. El `textarea` no tiene `value`, asi que el `old()` va entre las etiquetas.
+
+```html
+//resources/views/products/create.blade.php
+@extends('layouts.products')
+
+@section('title', 'Nuevo producto')
+
+@section('content')
+    <h2>Crear un nuevo producto</h2>
+
+    @if ($errors->any())
+        <div class="alert alert-danger"
+            style="padding: 10px; margin-bottom: 20px;
+                   background-color: #f8d7da;
+                   color: #721c24;
+                   border-color: #f5c6cb;
+                   border-radius: 5px;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('product.store') }}" method="POST">
+        @csrf
+
+        <div>
+            <label for="name">Nombre:</label>
+            <input type="text" name="name" id="name" value="{{ old('name') }}" required>
+            @error('name')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <div>
+            <label for="description">Descripción:</label>
+            <textarea name="description" id="description" required>{{ old('description') }}</textarea>
+            @error('description')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <div>
+            <label for="price">Precio:</label>
+            <input type="number" name="price" id="price" step="0.01" value="{{ old('price') }}" required>
+            @error('price')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <div>
+            <label for="stock">Stock:</label>
+            <input type="number" name="stock" id="stock" value="{{ old('stock') }}" required>
+            @error('stock')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <button type="submit">Guardar</button>
+        <a href="{{ route('product.index') }}">Cancelar</a>
+    </form>
+@endsection
+```
+
+![Vista create parte 1](img/tema06/Mostrar%20errores%201.png)
+![Vista create parte 2](img/tema06/Mostrar%20errores%202.png)
+
+El `edit` es igual, pero al `old()` le paso tambien el dato del producto. Asi al entrar salen los datos que ya tenia y, si falla la validacion, sale lo que acabo de escribir.
+
+```html
+//resources/views/products/edit.blade.php
+@extends('layouts.products')
+
+@section('title', 'Editar producto')
+
+@section('content')
+    <h2>Editar producto</h2>
+
+    @if ($errors->any())
+        <div class="alert alert-danger"
+            style="padding: 10px; margin-bottom: 20px;
+                   background-color: #f8d7da;
+                   color: #721c24;
+                   border-color: #f5c6cb;
+                   border-radius: 5px;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('product.update', $product) }}" method="POST">
+        @csrf
+        @method('PUT')
+
+        <div>
+            <label for="name">Nombre:</label>
+            <input type="text" name="name" id="name" value="{{ old('name', $product->name) }}" required>
+            @error('name')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <div>
+            <label for="description">Descripción:</label>
+            <textarea name="description" id="description" required>{{ old('description', $product->description) }}</textarea>
+            @error('description')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <div>
+            <label for="price">Precio:</label>
+            <input type="number" name="price" id="price" step="0.01" value="{{ old('price', $product->price) }}" required>
+            @error('price')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <div>
+            <label for="stock">Stock:</label>
+            <input type="number" name="stock" id="stock" value="{{ old('stock', $product->stock) }}" required>
+            @error('stock')
+                <small style="color:red">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <button type="submit">Actualizar</button>
+        <a href="{{ route('product.index') }}">Cancelar</a>
+    </form>
+@endsection
+```
+
+![Vista edit](img/tema06/Mostrar%20errores%203.png)
+
+Compruebo que funciona enviando el formulario de crear con todos los datos mal. Salen los errores arriba y en cada campo, y no se borra lo que he escrito.
+
+![Errores en el formulario](img/tema06/Mostrar%20errores%204.png)
+
+---
+
+### 2.4 [Nombre del paso]
 
 ...
 
