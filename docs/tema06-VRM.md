@@ -311,7 +311,21 @@ El mensaje solo sale una vez, si recargo la pagina desaparece porque es un mensa
 
 ---
 
-### 2.5 [Nombre del paso]
+### 2.5 Ejercicio: Comprobar las rutas del CRUD
+
+Las rutas de productos ya las cree en el tema anterior con `Route::resource`, asi que aqui no hay que tocar nada, solo compruebo que siguen estando todas.
+
+```bash
+docker compose exec php php artisan route:list --path=product
+```
+
+![Rutas de product](img/tema06/Comprobar%20rutas%201.png)
+
+Salen las 7 rutas: `index`, `create`, `store`, `edit`, `update`, `show` y `destroy`, cada una con su metodo del controlador.
+
+---
+
+### 2.6 [Nombre del paso]
 
 ...
 
@@ -324,6 +338,7 @@ El mensaje solo sale una vez, si recargo la pagina desaparece porque es un mensa
 | Comando | Para qué sirve |
 |---------|----------------|
 | `php artisan make:request StoreProductRequest` | Crear la clase con las reglas de validacion de los productos |
+| `php artisan route:list --path=product` | Ver solo las rutas que empiezan por `product` |
 
 ---
 
