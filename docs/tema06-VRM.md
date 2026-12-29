@@ -23,25 +23,56 @@
      - El comando o el código, en un bloque de código (nunca como captura).
      - Una captura solo si aporta algo visual (navegador, resultado, estructura...). -->
 
-### 2.1 [Nombre del paso]
+### 2.1 Ejercicio: Crear el FormRequest
 
-Explicación de lo que hago y para qué sirve.
+Para el ejercicio sigo con el CRUD de productos del tema anterior. Creo la clase `StoreProductRequest`, que sirve para tener las reglas de validacion en un archivo aparte y no meterlas en el controlador, igual que hice con `NoteRequest` en la parte guiada.
 
 ```bash
-php artisan make:model Producto -m
+docker compose exec php php artisan make:request StoreProductRequest
 ```
 
-Fragmento de código relevante (indica el archivo):
+![Crear el FormRequest](img/tema06/Crear%20FormRequest%201.png)
+
+Laravel crea el archivo en `app/Http/Requests` con el `authorize()` en `false`, asi que lo cambio a `true` porque si no daria el error 403 al enviar el formulario. Despues en `rules()` pongo las reglas que pide el ejercicio:
+- `name`: obligatorio, texto y entre 3 y 255 caracteres.
+- `description`: obligatorio, texto y minimo 10 caracteres.
+- `price`: obligatorio, numerico y minimo 0.01, asi no se puede poner un producto gratis.
+- `stock`: obligatorio, numero entero y minimo 0, porque puede no quedar ninguno pero no puede ser negativo.
 
 ```php
-// proyecto/app/Models/Producto.php
-class Producto extends Model
+//app/Http/Requests/StoreProductRequest.php
+class StoreProductRequest extends FormRequest
 {
-    protected $fillable = ['nombre', 'precio'];
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'name' => 'required|string|min:3|max:255',
+            'description' => 'required|string|min:10',
+            'price' => 'required|numeric|min:0.01',
+            'stock' => 'required|integer|min:0',
+        ];
+    }
 }
 ```
 
-![Descripción de la captura](img/temaXX/01-descripcion.png)
+![Reglas del FormRequest](img/tema06/Crear%20FormRequest%202.png)
+
+El `prepareForValidation()` no lo uso porque es opcional y el formulario de productos no tiene ningun checkbox, como si pasaba con el `done` de las notas.
+
+---
 
 ### 2.2 [Nombre del paso]
 
@@ -51,11 +82,11 @@ class Producto extends Model
 
 ## 3. 📋 Resumen de comandos utilizados
 
+## Laravel (artisan)
+
 | Comando | Para qué sirve |
 |---------|----------------|
-| `php artisan ...` | ... |
-| `composer ...` | ... |
-| `git ...` | ... |
+| `php artisan make:request StoreProductRequest` | Crear la clase con las reglas de validacion de los productos |
 
 ---
 
