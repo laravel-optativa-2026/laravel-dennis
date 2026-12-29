@@ -2,14 +2,7 @@
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Mensajes de validación en español
-    |--------------------------------------------------------------------------
-    |
-    | Copia de lang/en/validation.php con los mensajes traducidos.
-    |
-    */
+    // Mensajes de validación en español (copia de lang/en/validation.php)
 
     'accepted' => 'El campo :attribute debe ser aceptado.',
     'accepted_if' => 'El campo :attribute debe ser aceptado cuando :other es :value.',

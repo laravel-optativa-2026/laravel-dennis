@@ -43,19 +43,13 @@ Laravel crea el archivo en `app/Http/Requests` con el `authorize()` en `false`, 
 //app/Http/Requests/StoreProductRequest.php
 class StoreProductRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    // Si devuelve false, Laravel lanza un error 403
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
+    // Reglas de validación de los productos
     public function rules(): array
     {
         return [
@@ -74,7 +68,48 @@ El `prepareForValidation()` no lo uso porque es opcional y el formulario de prod
 
 ---
 
-### 2.2 [Nombre del paso]
+### 2.2 Ejercicio: Aplicar el FormRequest en el controlador
+
+En el `ProductController` cambio el `Request` por `StoreProductRequest` en `store()` y `update()`. Con eso Laravel ya valida los datos antes de entrar en el metodo, y si algo esta mal vuelve al formulario sin guardar nada. Hay que añadir arriba su `use`, y quito el de `Request` porque ya no se usa.
+
+Tambien cambio el `$request->all()` por `$request->validated()`, que es lo que pide el ejercicio, asi solo se guardan los campos que han pasado la validacion.
+
+Por ultimo añado los mensajes flash con `with()` en los metodos que vuelven al listado. Al crear y actualizar uso `success` y al eliminar `danger`, como en la parte guiada.
+
+```php
+//app/Http/Controllers/ProductController.php
+use App\Http\Requests\StoreProductRequest;
+
+// Guardar el nuevo producto
+public function store(StoreProductRequest $request): RedirectResponse
+{
+    Product::create($request->validated());
+    return redirect()->route('product.index')->with('success', 'Producto creado correctamente.');
+}
+
+// Actualizar el producto
+public function update(StoreProductRequest $request, Product $product): RedirectResponse
+{
+    $product->update($request->validated());
+    return redirect()->route('product.index')->with('success', 'Producto actualizado correctamente.');
+}
+
+// Eliminar un producto
+public function destroy(Product $product): RedirectResponse
+{
+    $product->delete();
+    return redirect()->route('product.index')->with('danger', 'Producto eliminado correctamente.');
+}
+```
+
+![use y metodo store](img/tema06/Aplicar%20FormRequest%201.png)
+![Metodos update y destroy](img/tema06/Aplicar%20FormRequest%202.png)
+
+De momento los errores y los mensajes no se ven en la pagina, porque falta ponerlos en las vistas.
+
+---
+
+### 2.3 [Nombre del paso]
 
 ...
 
